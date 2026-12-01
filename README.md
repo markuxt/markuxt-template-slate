@@ -1,6 +1,6 @@
 # Markuxt Template
 
-A Markdown-first **research institute / lab website** template, built with [Nuxt 3](https://nuxt.com/) and [@markuxt/markuxt](https://github.com/markuxt/markuxt).
+A Markdown-first **research institute / lab website** template, built with [Nuxt 4](https://nuxt.com/) and [@markuxt/markuxt](https://github.com/markuxt/markuxt).
 
 Clone this template to spin up a multilingual (English / 简体中文) site for your lab in minutes — members, publications, projects, positions, and news, all authored in Markdown.
 
@@ -20,7 +20,7 @@ Clone this template to spin up a multilingual (English / 简体中文) site for 
 
 ## Tech Stack
 
-- [Nuxt 3](https://nuxt.com/) + TypeScript
+- [Nuxt 4](https://nuxt.com/) + TypeScript
 - [@markuxt/markuxt](https://github.com/markuxt/markuxt) — provides layouts, pages, components, and content transformers
 - [@nuxt/content](https://content.nuxt.com/) v2 — Markdown content management
 - [@nuxtjs/i18n](https://i18n.nuxtjs.org/) — internationalization
@@ -28,9 +28,7 @@ Clone this template to spin up a multilingual (English / 简体中文) site for 
 
 ## Quick Start
 
-> **Prerequisites:** Node.js 20+ and [pnpm](https://pnpm.io/).
->
-> `@markuxt/markuxt` is published to the GitHub npm registry. Your local/CI environment must be able to authenticate to `npm.pkg.github.com` (a `GITHUB_TOKEN` with `read:packages` is enough).
+> **Prerequisites:** Node.js ≥ 24.15 (Nuxt 4.7's minimum on the 24 line) and [pnpm](https://pnpm.io/).
 
 ```bash
 # 1. After creating a repo from this template, clone it:
@@ -295,8 +293,9 @@ A toggle in the header switches themes. The choice is persisted to `localStorage
 The included GitHub Actions workflow (`.github/workflows/deploy.yml`) deploys to **GitHub Pages** on every push to `main`.
 
 1. In your repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. `@markuxt/markuxt` is a package on the GitHub npm registry — the workflow already passes `GITHUB_TOKEN` to `pnpm install`. If you change the registry or package visibility, adjust `registry-url` / auth accordingly.
-3. For subdirectory (project-page) deployment, set `NUXT_PUBLIC_BASE_URL` in the workflow.
+2. For subdirectory (project-page) deployment, set `NUXT_PUBLIC_BASE_URL` in the workflow.
+
+**EdgeOne Pages** (optional): `.github/workflows/edgeone.yml` builds the site here and uploads `.output/public` as a direct upload. It runs manually from the Actions tab by default; uncomment the `push` trigger to deploy on every push to `main` (production). It needs the `EDGEONE_API_TOKEN` repository secret (format: the token copied as-is from the EdgeOne Makers console's “API Token” tab — one opaque string, not a `SecretId`/`SecretKey` pair) and takes the project name from the `EDGEONE_PROJECT_NAME` repository variable (default: the repository name).
 
 ```bash
 # build a static site locally
