@@ -10,6 +10,13 @@ on:
       - 'pnpm-lock.yaml'      # Lock file
       - 'tsconfig.json'      # TypeScript configuration
       - 'app.config.ts'      # App configuration
+      - 'pages/**'            # Page overrides (the app source is the repo root)
+      - 'components/**'
+      - 'composables/**'
+      - 'plugins/**'           # Global icon components
+      - 'layouts/**'
+      - 'styles/**'            # Design tokens and overrides
+      - 'pnpm-workspace.yaml' # pnpm settings
       - '.github/workflows/deploy.yml' # Workflow file itself
   # schedule:
   #   # Weekly — re-syncs publications from OpenAlex (inline, below) and redeploys.
