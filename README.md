@@ -13,6 +13,7 @@ Clone this template to spin up a multilingual (English / 简体中文) site for 
 - **Markdown-first content** — add members, news, publications, projects, and positions as `.md` files
 - **Multilingual** — English and Simplified Chinese out of the box (extensible)
 - **Configurable navigation & member categories** — define header/footer nav and the member groups entirely in `nuxt.config.ts`
+- **Paginated listings** — each section listing is served from a build-time JSON index, so a page carries one page of cards instead of every document
 - **Rich Markdown** — Mermaid diagrams and LaTeX/KaTeX math render natively
 - **Co-located assets** — images/videos live next to their Markdown
 - **Themeable** — the Seaside palette is plain CSS custom properties; override tokens in `styles/_tokens.css`
@@ -230,6 +231,10 @@ The `navigation` array controls three things at once:
 3. **Route guard** — any section page (`/members`, `/publications`, `/projects`, `/positions`, `/news`) that is **not** listed returns 404. The home page (`/`) is always accessible.
 
 So to hide a section entirely, simply omit it from `navigation`. Each item's `labelKey` is an i18n key resolved against `src/i18n/*.json`.
+
+### Pagination
+
+The section listings (Members, Publications, Projects, Positions, News) are paginated: `pagination` in `nuxt.config.ts` gives each one a page size. At build time the site writes one JSON file per page and language (`/api/markuxt/<section>/pages/<n>.<locale>.json`) that carries only that page's frontmatter, and a listing fetches the page it shows — so the payload of a page is one page of cards, not the whole catalogue. The current page is mirrored into `?page=`, and the pager's labels are the `pagination.*` keys in `src/i18n/*.json`. A listing with a single page shows no pager. Remove a section from `pagination` (or the whole block) to list it on one page again.
 
 ### Member categories
 

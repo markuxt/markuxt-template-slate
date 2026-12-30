@@ -102,6 +102,15 @@ export default defineNuxtConfig({
                     { key: 'alumni', labelKey: 'members.alumni' },
                 ],
             },
+            // Page sizes of the section listings; a section not listed here
+            // shows everything on one page. See README → Pagination.
+            pagination: {
+                publications: 20,
+                news: 10,
+                projects: 12,
+                positions: 20,
+                members: 30,
+            },
         },
     },
 });
